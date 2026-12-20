@@ -6,8 +6,8 @@
 <title>Давление тела на опору — интерактивная симуляция</title>
 <style>
   :root {
-    --blue: #0073AC;
-    --blue-dark: #005a8a;
+    --blue: #167da8;
+    --blue-dark: #14516f;
     --blue-soft: #dff2fa;
     --orange: #f28a36;
     --ink: #203746;
@@ -27,7 +27,7 @@
     color: var(--ink);
     font-family: "Segoe UI", Arial, sans-serif;
     background:
-      radial-gradient(ellipse at 50% 0%, #0073AC 0%, #005a8a 48%, #003f63 100%);
+      radial-gradient(ellipse at 50% 0%, #ffffff 0%, #edf5f8 48%, #e4edf2 100%);
   }
   .title-wrap { position: relative; text-align: center; }
   h1 {
@@ -35,13 +35,8 @@
     font-size: clamp(20px, 3vw, 29px);
     letter-spacing: .7px;
     font-weight: 800;
+    color: #176f96;
     cursor: help;
-    color: #b9c6cf;
-    background: linear-gradient(180deg, #f4f7fa 0%, #c3cfd8 45%, #8a9aa6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 1px 2px rgba(0,0,0,.18);
   }
   .hint-tip {
     position: absolute;
@@ -125,14 +120,8 @@
   .tip.show { opacity: 1; }
   .signature {
     position: fixed; right: 18px; bottom: 10px;
-    font-size: 13px; font-weight: 700;
+    color: #397c99; font-size: 13px; font-weight: 700;
     letter-spacing: .3px; pointer-events: none;
-    color: #a9b8c2;
-    background: linear-gradient(180deg, #e8eef2 0%, #a9b8c2 55%, #7f919d 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 1px 1px rgba(0,0,0,.15);
   }
   @media (max-width: 700px) {
     body { padding: 10px 5px 35px; }
@@ -414,16 +403,15 @@
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#0073AC";
+    ctx.fillStyle = "#176f96";
     ctx.font = "700 18px Segoe UI";
     ctx.fillText("ФОРМУЛА ДАВЛЕНИЯ", INFO.x + INFO.w / 2, INFO.y + 22);
 
-    // Формула p = F / S — единый блок по центру панели, чистый цвет #0073AC
+    // Формула p = F / S — единый блок по центру панели
     ctx.save();
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#0073AC";
-    ctx.strokeStyle = "#0073AC";
 
+    ctx.fillStyle = "#167da8";
     ctx.textAlign = "left";
     ctx.font = FORMULA.fontP;
     ctx.fillText("p", FORMULA.pX, FORMULA.cy);
@@ -434,6 +422,7 @@
     ctx.fillText("F", FORMULA.fracCx, FORMULA.cy - 18);
     ctx.fillText("S", FORMULA.fracCx, FORMULA.cy + 19);
 
+    ctx.strokeStyle = "#167da8";
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(FORMULA.fracCx - FORMULA.fracW / 2, FORMULA.cy + 2);
